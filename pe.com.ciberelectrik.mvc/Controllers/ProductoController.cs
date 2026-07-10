@@ -129,6 +129,9 @@ namespace pe.com.ciberelectrik.mvc.Controllers
         {
             try
             {
+                ModelState.Remove("marca");
+                ModelState.Remove("categoria");
+
                 if (ModelState.IsValid)
                 {
                     db.producto.Add(obj);
@@ -153,6 +156,8 @@ namespace pe.com.ciberelectrik.mvc.Controllers
         {
             try
             {
+                ModelState.Remove("marca");
+                ModelState.Remove("categoria");
                 if (ModelState.IsValid)
                 {
                     db.Entry(obj).State = EntityState.Modified;

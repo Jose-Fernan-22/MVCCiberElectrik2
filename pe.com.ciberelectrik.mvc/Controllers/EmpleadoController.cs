@@ -148,6 +148,12 @@ namespace pe.com.ciberelectrik.mvc.Controllers
         {
             try
             {
+                // Ignoramos la validación de los objetos completos (virtuales)
+                ModelState.Remove("distrito");
+                ModelState.Remove("rol");
+                ModelState.Remove("tipodocumento");
+                ModelState.Remove("sexo");
+
                 if (ModelState.IsValid)
                 {
                     db.empleado.Add(obj);
@@ -171,6 +177,12 @@ namespace pe.com.ciberelectrik.mvc.Controllers
         {
             try
             {
+                // Ignoramos la validación de los objetos completos (virtuales)
+                ModelState.Remove("distrito");
+                ModelState.Remove("rol");
+                ModelState.Remove("tipodocumento");
+                ModelState.Remove("sexo");
+
                 if (ModelState.IsValid)
                 {
                     db.Entry(obj).State = EntityState.Modified;

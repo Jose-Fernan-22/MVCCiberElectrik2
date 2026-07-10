@@ -16,12 +16,12 @@ namespace pe.com.ciberelectrik.mvc.Models
         [Display(Name = "Nombre")]
         [Required]
         [Column("nompro")]
-        public string nombre { get; set; }
+        public string? nombre { get; set; }
         [StringLength(300)]
         [Display(Name = "Descripcion")]
         [Required]
         [Column("despro")]
-        public string descripcion { get; set; }
+        public string? descripcion { get; set; }
         [Display(Name = "Precio")]
         [Required]
         [Column("prepro")]
@@ -50,7 +50,7 @@ namespace pe.com.ciberelectrik.mvc.Models
         public int codmar { get; set; }
         [ForeignKey("codmar")]
         [Display(Name = "Marca")]
-        public virtual Marca marca { get; set; }
+        public virtual Marca? marca { get; set; }
 
         //Categoria
         [Required]
@@ -58,6 +58,6 @@ namespace pe.com.ciberelectrik.mvc.Models
         public int codcat { get; set; }
         [ForeignKey("codcat")]
         [Display(Name = "Categoria")]
-        public virtual Categoria categoria { get; set; }
+        public virtual Categoria? categoria { get; set; }
     }
 }

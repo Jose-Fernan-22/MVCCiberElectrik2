@@ -67,12 +67,13 @@
                 @Html.AntiForgeryToken()
 
                 <div class="d-flex justify-content-between border-top pt-3">
-                    <a asp-controller="Producto" asp-action="Index" class="btn btn-dark">
-                        Regresar
-                    </a>
+                    
                     <button type="submit" class="btn btn-warning">
                         <i class="bi bi-check-circle-fill"></i> Confirmar Habilitación
                     </button>
+                    <a asp-controller="Empleado" asp-action="Index" class="btn btn-dark">
+                        Regresar
+                    </a>
                 </div>
             }
         </div>

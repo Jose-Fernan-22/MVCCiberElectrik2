@@ -143,6 +143,11 @@ namespace pe.com.ciberelectrik.mvc.Controllers
         {
             try
             {
+                // 1. Ignorar objetos virtuales
+                ModelState.Remove("distrito");
+                ModelState.Remove("tipodocumento");
+                ModelState.Remove("sexo");
+
                 if (ModelState.IsValid)
                 {
                     db.cliente.Add(obj);
@@ -166,6 +171,11 @@ namespace pe.com.ciberelectrik.mvc.Controllers
         {
             try
             {
+                // 1. Ignorar objetos virtuales
+                ModelState.Remove("distrito");
+                ModelState.Remove("tipodocumento");
+                ModelState.Remove("sexo");
+
                 if (ModelState.IsValid)
                 {
                     db.Entry(obj).State = EntityState.Modified;

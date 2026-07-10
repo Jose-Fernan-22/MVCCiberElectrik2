@@ -39,14 +39,14 @@
 
                 <div class="row mb-3">
                     <div class="col-md-3">
-                        @Html.LabelFor(model => model.rol, "Rol / Cargo", new { @class = "form-label fw-bold" })
-                        @Html.DropDownList("codrol", null, "Seleccione Rol", new { @class = "form-select" })
-                        @Html.ValidationMessageFor(model => model.rol, "", new { @class = "text-danger" })
+                        @Html.LabelFor(model => model.codrol, "Rol / Cargo", new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(model => model.codrol, ViewBag.codrol as SelectList, "Seleccione Rol", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.codrol, "", new { @class = "text-danger" })
                     </div>
                     <div class="col-md-3">
-                        @Html.LabelFor(model => model.tipodocumento, "Tipo de Documento", new { @class = "form-label fw-bold" })
-                        @Html.DropDownList("codtipd", null, "Seleccione Tipo Doc.", new { @class = "form-select" })
-                        @Html.ValidationMessageFor(model => model.tipodocumento, "", new { @class = "text-danger" })
+                        @Html.LabelFor(model => model.codtipd, "Tipo de Documento", new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(model => model.codtipd, ViewBag.codtipd as SelectList, "Seleccione Tipo Doc.", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.codtipd, "", new { @class = "text-danger" })
                     </div>
                     <div class="col-md-3">
                         @Html.LabelFor(model => model.documento, "Nro. Documento", new { @class = "form-label fw-bold" })
@@ -54,9 +54,9 @@
                         @Html.ValidationMessageFor(model => model.documento, "", new { @class = "text-danger" })
                     </div>
                     <div class="col-md-3">
-                        @Html.LabelFor(model => model.sexo, "Sexo", new { @class = "form-label fw-bold" })
-                        @Html.DropDownList("codsex", null, "Seleccione Sexo", new { @class = "form-select" })
-                        @Html.ValidationMessageFor(model => model.sexo, "", new { @class = "text-danger" })
+                        @Html.LabelFor(model => model.codsex, "Sexo", new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(model => model.codsex, ViewBag.codsex as SelectList, "Seleccione Sexo", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.codsex, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
@@ -68,9 +68,9 @@
                         @Html.ValidationMessageFor(model => model.direccion, "", new { @class = "text-danger" })
                     </div>
                     <div class="col-md-4">
-                        @Html.LabelFor(model => model.distrito, "Distrito", new { @class = "form-label fw-bold" })
-                        @Html.DropDownList("coddis", null, "Seleccione Distrito", new { @class = "form-select" })
-                        @Html.ValidationMessageFor(model => model.distrito, "", new { @class = "text-danger" })
+                        @Html.LabelFor(model => model.coddis, "Distrito", new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(model => model.coddis, ViewBag.coddis as SelectList, "Seleccione Distrito", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.coddis, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
@@ -92,27 +92,34 @@
                     </div>
                 </div>
 
-                <h5 class="text-secondary border-bottom pb-2 mb-3 mt-4">Credenciales de Acceso</h5>
-                <div class="row mb-4">
-                    <div class="col-md-6">
+                <h5 class="text-secondary border-bottom pb-2 mb-3 mt-4">Credenciales de Acceso y Estado</h5>
+                <div class="row mb-4 align-items-center">
+                    <div class="col-md-4">
                         @Html.LabelFor(model => model.usuario, "Usuario de Sistema", new { @class = "form-label fw-bold" })
                         @Html.EditorFor(model => model.usuario, new { htmlAttributes = new { @class = "form-control font-monospace", placeholder = "Ej: jchoque" } })
                         @Html.ValidationMessageFor(model => model.usuario, "", new { @class = "text-danger" })
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         @Html.LabelFor(model => model.clave, "Contraseña", new { @class = "form-label fw-bold" })
                         @Html.EditorFor(model => model.clave, new { htmlAttributes = new { @class = "form-control font-monospace", placeholder = "Mínimo 8 caracteres", type = "password" } })
                         @Html.ValidationMessageFor(model => model.clave, "", new { @class = "text-danger" })
                     </div>
+                    <div class="col-md-4 mt-4">
+                        <div class="form-check form-switch">
+                            @Html.CheckBoxFor(model => model.estado, new { @class = "form-check-input", @checked = "checked" })
+                            <label class="form-check-label fw-bold">Empleado Activo</label>
+                        </div>
+                        @Html.ValidationMessageFor(model => model.estado, "", new { @class = "text-danger" })
+                    </div>
                 </div>
 
                 <div class="d-flex justify-content-end gap-2 border-top pt-3">
-                    <a asp-controller="Producto" asp-action="Index" class="btn btn-dark">
-                        Regresar
-                    </a>
                     <button type="submit" class="btn btn-primary">
                         <i class="bi bi-save-fill"></i> Guardar Registro
                     </button>
+                    <a asp-controller="Empleado" asp-action="Index" class="btn btn-dark">
+                        Regresar
+                    </a>
                 </div>
             }
         </div>
