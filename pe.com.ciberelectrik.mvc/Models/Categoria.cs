@@ -24,7 +24,7 @@ namespace pe.com.ciberelectrik.mvc.Models
         [Required]
         //definimos la columna del campo en la tabla
         [Column("nomcat")]
-        public string nombre { get; set; }
+        public string? nombre { get; set; }
         //definimos la forma de como se mostrara en formularios
         [Display(Name = "Estado")]
         //definimos qyue no sea nulo

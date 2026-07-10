@@ -12,11 +12,11 @@ namespace pe.com.ciberelectrik.mvc.Models
         [Column("codmar")]
         public int codigo { get; set; }
 
-        [StringLength(30)]
+        [StringLength(40)]
         [Display(Name = "Nombre")]
         [Required]
         [Column("nommar")]
-        public string nombre { get; set; }
+        public string? nombre { get; set; }
 
         [Display(Name = "Estado")]
         [Required]

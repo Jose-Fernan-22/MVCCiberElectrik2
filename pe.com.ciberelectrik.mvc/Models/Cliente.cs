@@ -16,49 +16,49 @@ namespace pe.com.ciberelectrik.mvc.Models
         [Display(Name = "Nombre")]
         [Required]
         [Column("nomcli")]
-        public string nombre { get; set; }
+        public string? nombre { get; set; }
 
         [StringLength(60)]
         [Display(Name = "Apellido Paterno")]
         [Required]
         [Column("apepcli")]
-        public string apellidopaterno { get; set; }
+        public string? apellidopaterno { get; set; }
 
         [StringLength(60)]
         [Display(Name = "Apellido Materno")]
         [Required]
         [Column("apemcli")]
-        public string apellidomaterno { get; set; }
+        public string? apellidomaterno { get; set; }
 
         [StringLength(20)]
         [Display(Name = "Documento")]
         [Required]
         [Column("doccli")]
-        public string documento { get; set; }
+        public string? documento { get; set; }
 
         [StringLength(100)]
         [Display(Name = "Dirección")]
         [Required]
         [Column("dircli")]
-        public string direccion { get; set; }
+        public string? direccion { get; set; }
 
         [StringLength(7)]
         [Display(Name = "Teléfono")]
         [Required]
         [Column("telcli")]
-        public string telefono { get; set; }
+        public string? telefono { get; set; }
 
         [StringLength(9)]
         [Display(Name = "Celular")]
         [Required]
         [Column("celcli")]
-        public string celular { get; set; }
+        public string? celular { get; set; }
 
         [StringLength(60)]
         [Display(Name = "Correo")]
         [Required]
         [Column("corcli")]
-        public string correo { get; set; }
+        public string? correo { get; set; }
 
         [Display(Name = "Estado")]
         [Required]
@@ -73,7 +73,7 @@ namespace pe.com.ciberelectrik.mvc.Models
         public int coddis { get; set; }
         [ForeignKey("coddis")]
         [Display(Name = "Distrito")]
-        public virtual Distrito distrito { get; set; }
+        public virtual Distrito? distrito { get; set; }
 
         // tipo Documento
         [Required]
@@ -81,7 +81,7 @@ namespace pe.com.ciberelectrik.mvc.Models
         public int codtipd { get; set; }
         [ForeignKey("codtipd")]
         [Display(Name = "Tipo Documento")]
-        public virtual TipoDocumento tipodocumento { get; set; }
+        public virtual TipoDocumento? tipodocumento { get; set; }
 
         // sexo
         [Required]
@@ -89,7 +89,7 @@ namespace pe.com.ciberelectrik.mvc.Models
         public int codsex { get; set; }
         [ForeignKey("codsex")]
         [Display(Name = "Sexo")]
-        public virtual Sexo sexo { get; set; }
+        public virtual Sexo? sexo { get; set; }
 
     }
 }

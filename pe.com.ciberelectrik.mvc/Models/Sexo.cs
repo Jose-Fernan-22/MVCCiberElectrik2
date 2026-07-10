@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace pe.com.ciberelectrik.mvc.Models
 {
-    [Table("Sexo")]
+    [Table("sexo")]
     public class Sexo
     {
         [Key]
@@ -16,7 +16,7 @@ namespace pe.com.ciberelectrik.mvc.Models
         [Display(Name = "Nombre")]
         [Required]
         [Column("nomsex")]
-        public string nombre { get; set; }
+        public string? nombre { get; set; }
 
         [Display(Name = "Estado")]
         [Required]
