@@ -1,0 +1,79 @@
+﻿@model pe.com.ciberelectrik.mvc.Models.TicketPedido
+
+@{
+    ViewBag.Title = "Anular Ticket de Pedido";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@*contenedor*@
+<div class="container mt-4">
+    @*inicio dek card*@
+    <div class="card shadow border-0">
+        @*cabecera del card*@
+        <div class="card-header bg-danger text-white d-flex justify-content-between aling-items-center">
+            <h4 class="mb-0">Eliminacion de Tickets de Pedido</h4>
+        </div>
+        @*fin de la cabecera del card*@
+
+        @*incio del body del card*@
+        <div class="card-body">
+            <div class="alert alert-danger">
+                ¿ Estás seguro que deseas anular este Ticket de Pedido?
+            </div>
+            <div class="mb-3 row">
+                <label class="col fw-bold">Numero:</label>
+                <div class="col-md-9">@Model.numeroticket</div>
+            </div>
+            <div class="mb-3 row">
+                <label class="col fw-bold">Fecha:</label>
+                <div class="col-md-9">@Model.fecha.ToString("dd/MM/yyyy")</div>
+            </div>
+            <div class="mb-3 row">
+                <label class="col fw-bold">Empleado:</label>
+                <div class="col-md-9">@(Model.empleado != null ? Model.empleado.nombre + " " + Model.empleado.apellidopaterno + " " + Model.empleado.apellidomaterno : "Sin Empleado")</div>
+            </div>
+            <div class="mb-3 row">
+                <label class="col fw-bold">Cliente:</label>
+                <div class="col-md-9">@(Model.cliente != null ? Model.cliente.nombre + " " + Model.cliente.apellidopaterno + " " + Model.cliente.apellidomaterno : "Sin Cliente")</div>
+            </div>
+            <div class="mb-3 row">
+                <label class="col fw-bold">Subtotal:</label>
+                <div class="col-md-9">S/. @(Model.detalles != null ? Model.detalles.Sum(d => d.cantidad * d.precio) : 0)</div>
+            </div>
+            <div class="mb-3 row">
+                <label class="col-sm-3 fw-bold">Estado:</label>
+                <div class="col-sm-9">
+                    @if (Model.estado)
+                    {
+                        <span class="badge bg-success">Habilitado</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Deshabilitado</span>
+                    }
+                </div>
+            </div>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-danger">Anular Ticket de Pedido</button>
+                    <a asp-controller="TicketPedido" asp-action="Index" class="btn btn-dark">
+                        Regresar
+                    </a>
+                </div>
+            }
+
+        </div>
+        @*fin del cuerpo del card*@
+        @*inicio del footer del card*@
+        <div class="card-footer text-muted text-center">
+            CiberElectrik - Tickets de Pedido - Todos los derechos reservados &copy; @DateTime.Now.Year
+        </div>
+        @*fin del footer del card*@
+    </div>
+    @*fin del card*@
+</div>
+@*fin del contenedor*@

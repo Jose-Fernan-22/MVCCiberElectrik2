@@ -1,0 +1,93 @@
+﻿@model IEnumerable<pe.com.ciberelectrik.mvc.Models.TicketPedido>
+
+@{
+    ViewBag.Title = "Listar Ticket de Pedido";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@*contenedor*@
+<div class="container mt-4">
+    @*inicio dek card*@
+    <div class="card shadow border-0">
+        @*cabecera del card*@
+        <div class="card-header bg-dark text-white d-flex justify-content-between aling-items-center">
+            <h4 class="mb-0">Listado de Ticket de Pedido</h4>
+            <a asp-controller="TicketPedido" asp-action="Create" class="btn btn-primary bi bi-plus-circle-fill">
+                Registrar Ticket
+            </a>
+        </div>
+        @*fin de la cabecera del card*@
+
+        @*incio del body del card*@
+        <div class="card-body">
+            <div class="mb-3">
+                <span class="badge bg-secondary">
+                    Total de Registros : @Model.Count()
+                </span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">Numero</th>
+                            <th scope="col">Fecha</th>
+                            <th scope="col">Empleado</th>
+                            <th scope="col">Cliente</th>
+                            <th scope="col">Subtotal</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Acciones</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.numeroticket, null, new { @class = "text-center" })
+                                </td>
+                                <td>
+                                    @item.fecha.ToString("dd/MM/yyyy")
+                                </td>
+                                <td>
+                                    @(item.empleado!=null? item.empleado.nombre + " " + item.empleado.apellidopaterno + " " + item.empleado.apellidomaterno: "Sin Empleado")
+                                </td>
+                                <td>
+                                    @(item.cliente != null? item.cliente.nombre + " " + item.cliente.apellidopaterno + " " + item.cliente.apellidomaterno : "Sin Cliente")
+                                </td>
+                                <td>
+                                    S/. @(item.detalles !=null? item.detalles.Sum(d=> d.cantidad * d.precio): 0)
+                                </td>
+                                <td>
+                                    @if (item.estado)
+                                    {
+                                        <span class="badge bg-success">Habilitado</span>
+
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Deshabilitado</span>
+                                    }
+                                </td>
+                                <td class="text-center">                                    
+                                    @Html.ActionLink("Eliminar", "Disable", new { id = item.numeroticket }, new { @class = "btn btn-danger btn-sm bi bi-pencil-square me-1" })
+                                    @Html.ActionLink("Habilitar", "Enable", new { id = item.numeroticket }, new { @class = "btn btn-warning btn-sm bi bi-pencil-square me-1" })
+                                    @Html.ActionLink("Ver Detalle", "Details", new { id = item.numeroticket }, new { @class = "btn btn-dark btn-sm bi bi-pencil-square me-1" })
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+        @*fin del cuerpo del card*@
+        @*inicio del footer del card*@
+        <div class="card-footer text-muted text-center">
+            CiberElectrik  Ticket Pedido - Todos los derechos reservados &copy; @DateTime.Now.Year
+        </div>
+        @*fin del footer del card*@
+    </div>
+    @*fin del card*@
+</div>
+@*fin del contenedor*@

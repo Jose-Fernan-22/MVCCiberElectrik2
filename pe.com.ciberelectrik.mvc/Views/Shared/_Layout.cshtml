@@ -84,22 +84,22 @@
                 </li>
                 -->
                                 <li>
-                                    @Html.ActionLink("Categoría", "Index", "Categoria", null, new { @class = "dropdown-item" })
+                                    <a class="dropdown-item" asp-controller="Categoria" asp-action="Index">Categoria</a>
                                 </li>
                                 <li>
-                                    @Html.ActionLink("Marca", "Index", "Marca", null, new { @class = "dropdown-item" })
+                                    <a class="dropdown-item" asp-controller="Marca" asp-action="Index">Marca</a>
                                 </li>
                                 <li>
-                                    @Html.ActionLink("Distrito", "Index", "Distrito", null, new { @class = "dropdown-item" })
+                                    <a class="dropdown-item" asp-controller="Distrito" asp-action="Index">Distrito</a>
                                 </li>
                                 <li>
-                                    @Html.ActionLink("Rol", "Index", "Rol", null, new { @class = "dropdown-item" })
+                                    <a class="dropdown-item" asp-controller="Rol" asp-action="Index">Rol</a>
                                 </li>
                                 <li>
-                                    @Html.ActionLink("Tipo de Documento", "Index", "TipoDocumento", null, new { @class = "dropdown-item" })
+                                    <a class="dropdown-item" asp-controller="TipoDocumento" asp-action="Index">Tipo de Documento</a>
                                 </li>
                                 <li>
-                                    @Html.ActionLink("Sexo", "Index", "Sexo", null, new { @class = "dropdown-item" })
+                                    <a class="dropdown-item" asp-controller="Sexo" asp-action="Index">Sexo</a>
                                 </li>
                             </ul>
                         </li>
@@ -120,13 +120,13 @@
             </li>
                 -->
                                 <li>
-                                    @Html.ActionLink("Cliente", "Index", "Cliente", null, new { @class = "dropdown-item" })
+                                    <a class="dropdown-item" asp-controller="Cliente" asp-action="Index">Cliente</a>
                                 </li>
                                 <li>
-                                    @Html.ActionLink("Empleado", "Index", "Empleado", null, new { @class = "dropdown-item" })
+                                    <a class="dropdown-item" asp-controller="Empleado" asp-action="Index">Empleado</a>
                                 </li>
                                 <li>
-                                    @Html.ActionLink("Producto", "Index", "Producto", null, new { @class = "dropdown-item" })
+                                    <a class="dropdown-item" asp-controller="Producto" asp-action="Index">Producto</a>
                                 </li>
                             </ul>
                         </li>
@@ -136,10 +136,7 @@
                             </a>
                             <ul class="dropdown-menu">
                                 <li>
-                                    <a class="dropdown-item" href="#">Registrar Ticket</a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="#">Anular Ticket</a>
+                                    <a class="dropdown-item" asp-controller="TicketPedido" asp-action="Index">Ticket Pedido</a>
                                 </li>
                             </ul>
                         </li>

@@ -14,7 +14,7 @@ namespace pe.com.ciberelectrik.mvc.Models
 
         [Display(Name = "Fec. Pedido")]
         [Required]
-        [Column("fecped")]
+        [Column("fecped", TypeName = "date")]
         public DateTime fecha { get; set; }
 
         [Display(Name = "Estado")]
@@ -28,14 +28,14 @@ namespace pe.com.ciberelectrik.mvc.Models
 
         [ForeignKey("codemp")]
         [Display(Name = "Empleado")]
-        public virtual Empleado empleado { get; set; }
+        public virtual Empleado? empleado { get; set; }
 
         [Required]
         [Column("codcli")]
         public int codcli { get; set; }
         [ForeignKey("codcli")]
         [Display(Name = "Cliente")]
-        public virtual Cliente cliente { get; set; }
+        public virtual Cliente? cliente { get; set; }
 
         public virtual ICollection<DetalleTicketPedido> detalles { get; set; }
 

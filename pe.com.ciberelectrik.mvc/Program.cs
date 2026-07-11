@@ -3,12 +3,15 @@ using pe.com.ciberelectrik.mvc.Models.db;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Servicio MVC
 builder.Services.AddControllersWithViews();
-//Esto se añadio con ayuda de chatgpt para poder usar session en .net 6
+
+// Configuracion de la sesion
+builder.Services.AddDistributedMemoryCache();
+
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.IdleTimeout = TimeSpan.FromSeconds(30);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
@@ -34,8 +37,11 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+//Css , Js, Images
+app.UseStaticFiles();
+
 app.UseRouting();
-//para poder usar session en .net 6
+//para poder usar session 
 app.UseSession();
 
 app.UseAuthorization();

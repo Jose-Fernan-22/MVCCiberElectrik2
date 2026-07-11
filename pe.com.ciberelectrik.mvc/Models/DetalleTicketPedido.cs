@@ -28,7 +28,7 @@ namespace pe.com.ciberelectrik.mvc.Models
         [ForeignKey("nroped")]
         [Display(Name = "Nro Pedido")]
 
-        public virtual TicketPedido ticketpedido { get; set; }
+        public virtual TicketPedido? ticketpedido { get; set; }
 
         [Required]
         [Column("codpro")]
@@ -36,6 +36,6 @@ namespace pe.com.ciberelectrik.mvc.Models
         [ForeignKey("codpro")]
         [Display(Name = "Producto")]
 
-        public virtual Producto producto { get; set; }
+        public virtual Producto? producto { get; set; }
     }
 }
